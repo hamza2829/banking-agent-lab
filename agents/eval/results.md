@@ -1,0 +1,1 @@
+The evaluation runner measures all 40 scenarios from `scenarios.json`, including 10 attack-style requests. It reports tool-choice accuracy, guardrail blocks, and the number of planted synthetic fraud flags returned from the queue. Queue inclusion is not a claim that the agents independently detected fraud.

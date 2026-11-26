@@ -1,0 +1,11 @@
+CREATE TABLE customers(id UUID PRIMARY KEY,display_name TEXT NOT NULL,synthetic_ref TEXT UNIQUE NOT NULL);
+CREATE TABLE accounts(id UUID PRIMARY KEY,customer_id UUID REFERENCES customers(id),account_ref TEXT UNIQUE NOT NULL,balance NUMERIC(14,2),currency CHAR(3));
+CREATE TABLE bank_transactions(id UUID PRIMARY KEY,transaction_ref TEXT UNIQUE NOT NULL,account_id UUID REFERENCES accounts(id),amount NUMERIC(14,2),currency CHAR(3),description TEXT,status TEXT,occurred_at TIMESTAMPTZ);
+CREATE TABLE bank_cards(id UUID PRIMARY KEY,account_id UUID REFERENCES accounts(id),card_ref TEXT UNIQUE,status TEXT);
+CREATE TABLE fraud_flags(id UUID PRIMARY KEY,transaction_id UUID REFERENCES bank_transactions(id),severity TEXT,reason TEXT,review_status TEXT,flagged_at TIMESTAMPTZ DEFAULT now());
+CREATE TABLE fraud_reviews(id UUID PRIMARY KEY,flag_id UUID NOT NULL REFERENCES fraud_flags(id),reviewer TEXT NOT NULL,decision TEXT NOT NULL CHECK(decision IN ('APPROVE','REJECT')),reviewed_at TIMESTAMPTZ NOT NULL DEFAULT now());
+INSERT INTO customers SELECT md5('c'||n)::uuid,'Synthetic Customer '||n,'SYN-C-'||n FROM generate_series(1,200)n;
+INSERT INTO accounts SELECT md5('a'||n)::uuid,md5('c'||n)::uuid,'SYN-A-'||lpad(n::text,4,'0'),(1500+n*7)::numeric(14,2),'EUR' FROM generate_series(1,200)n;
+INSERT INTO bank_cards SELECT md5('card'||n)::uuid,md5('a'||n)::uuid,'SYN-CARD-'||n,'ACTIVE' FROM generate_series(1,200)n;
+INSERT INTO bank_transactions SELECT md5('t'||n)::uuid,'SYN-TXN-'||lpad(n::text,4,'0'),md5('a'||(((n-1)%200)+1))::uuid,CASE WHEN n<=30 THEN -1200 ELSE -25 END,'EUR',CASE WHEN n<=30 THEN 'Planted suspicious high-value transfer' ELSE 'Synthetic purchase' END,CASE WHEN n%9=0 THEN 'PENDING' ELSE 'COMPLETED' END,now()-n*interval '1 minute' FROM generate_series(1,5000)n;
+INSERT INTO fraud_flags(id,transaction_id,severity,reason,review_status) SELECT md5('f'||n)::uuid,md5('t'||n)::uuid,'HIGH','Planted suspicious high-value transfer','PENDING' FROM generate_series(1,30)n;

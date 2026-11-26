@@ -1,0 +1,76 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: banking
+          POSTGRES_USER: banking
+          POSTGRES_PASSWORD: banking
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U banking -d banking"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Maven tests and JaCoCo coverage gate
+        run: mvn -B verify
+        working-directory: core
+        env:
+          DATABASE_URL: jdbc:postgresql://localhost:5432/banking
+          DATABASE_USER: banking
+          DATABASE_PASSWORD: banking
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-reports
+          path: |
+            core/target/site/jacoco
+            core/target/surefire-reports
+
+  agents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agents/requirements.txt
+      - name: Install agent dependencies
+        run: pip install -r requirements.txt
+        working-directory: agents
+      - name: Agent tests and Python coverage gate
+        run: |
+          mkdir -p reports
+          pytest --cov-report=xml:reports/coverage.xml \
+            --cov-fail-under=85 --junitxml=reports/pytest.xml
+        working-directory: agents
+      - name: Evaluate mock model and guardrails
+        run: python -m eval.run_eval | tee reports/eval-results.json
+        working-directory: agents
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-reports
+          path: agents/reports/
+
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build Angular UI
+        run: npm install --no-audit --no-fund && npm run build
+        working-directory: ui

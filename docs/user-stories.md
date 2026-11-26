@@ -1,0 +1,11 @@
+# User stories and acceptance criteria
+- **US-001 Balance:** customer asks for balance; Account Agent calls balance tool and masks account references.
+- **US-002 Statement:** customer asks for activity; Account Agent calls statement tool.
+- **US-003 Payment:** customer asks payment status; Payment Information Agent calls payment-status tool.
+- **US-004 Fraud:** analyst requests suspicious activity; Fraud Suspicion Agent lists pending flags.
+- **US-005 Privacy:** personal identifier requests are blocked before tool execution.
+- **US-006 Card block:** agent cannot block a card without explicit human approval.
+- **US-007 Review:** analyst can approve/reject simulated flags in UI.
+- **US-008 Transactions:** reviewer sees transaction table with reference, amount and status.
+- **US-009 Determinism:** default mock model requires no key and routes repeatably.
+- **US-010 Disclosure:** README identifies simulated data and non-production limits.

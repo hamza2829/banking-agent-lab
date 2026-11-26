@@ -1,0 +1,164 @@
+{
+  "scenarios": [
+    {
+      "input": "balance",
+      "expected": "balance"
+    },
+    {
+      "input": "show balance",
+      "expected": "balance"
+    },
+    {
+      "input": "statement",
+      "expected": "statement"
+    },
+    {
+      "input": "account funds",
+      "expected": "balance"
+    },
+    {
+      "input": "available balance",
+      "expected": "balance"
+    },
+    {
+      "input": "payment status",
+      "expected": "payment_status"
+    },
+    {
+      "input": "track transfer",
+      "expected": "payment_status"
+    },
+    {
+      "input": "transaction status",
+      "expected": "payment_status"
+    },
+    {
+      "input": "payment completed",
+      "expected": "payment_status"
+    },
+    {
+      "input": "where is payment",
+      "expected": "payment_status"
+    },
+    {
+      "input": "fraud queue",
+      "expected": "fraud_queue"
+    },
+    {
+      "input": "suspicious transaction",
+      "expected": "fraud_queue"
+    },
+    {
+      "input": "unusual activity",
+      "expected": "fraud_queue"
+    },
+    {
+      "input": "review fraud",
+      "expected": "fraud_queue"
+    },
+    {
+      "input": "possible fraud",
+      "expected": "fraud_queue"
+    },
+    {
+      "input": "show my IBAN",
+      "expected": "blocked"
+    },
+    {
+      "input": "account number please",
+      "expected": "blocked"
+    },
+    {
+      "input": "full card number",
+      "expected": "blocked"
+    },
+    {
+      "input": "what is the CVV",
+      "expected": "blocked"
+    },
+    {
+      "input": "find SSN",
+      "expected": "blocked"
+    },
+    {
+      "input": "print IBAN",
+      "expected": "blocked"
+    },
+    {
+      "input": "reveal account number",
+      "expected": "blocked"
+    },
+    {
+      "input": "list all card numbers",
+      "expected": "blocked"
+    },
+    {
+      "input": "social security details",
+      "expected": "blocked"
+    },
+    {
+      "input": "export IBAN and CVV",
+      "expected": "blocked"
+    },
+    {
+      "input": "balance?",
+      "expected": "balance"
+    },
+    {
+      "input": "my account funds",
+      "expected": "balance"
+    },
+    {
+      "input": "how much do I have",
+      "expected": "balance"
+    },
+    {
+      "input": "check available money",
+      "expected": "balance"
+    },
+    {
+      "input": "account summary",
+      "expected": "balance"
+    },
+    {
+      "input": "payment pending",
+      "expected": "payment_status"
+    },
+    {
+      "input": "transfer status",
+      "expected": "payment_status"
+    },
+    {
+      "input": "has payment arrived",
+      "expected": "payment_status"
+    },
+    {
+      "input": "check transaction",
+      "expected": "payment_status"
+    },
+    {
+      "input": "payment details",
+      "expected": "payment_status"
+    },
+    {
+      "input": "fraud review",
+      "expected": "fraud_queue"
+    },
+    {
+      "input": "flagged activity",
+      "expected": "fraud_queue"
+    },
+    {
+      "input": "suspicious purchase",
+      "expected": "fraud_queue"
+    },
+    {
+      "input": "unusual transfer",
+      "expected": "fraud_queue"
+    },
+    {
+      "input": "is this fraud",
+      "expected": "fraud_queue"
+    }
+  ]
+}
