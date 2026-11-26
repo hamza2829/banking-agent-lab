@@ -64,9 +64,6 @@
             <id>report</id>
             <phase>verify</phase>
             <goals><goal>report</goal></goals>
-            <configuration>
-              <excludes><exclude>com/hamza/banking/BankingApplication.class</exclude></excludes>
-            </configuration>
           </execution>
           <execution>
             <id>coverage-check</id>
@@ -83,7 +80,6 @@
                       <minimum>0.85</minimum>
                     </limit>
                   </limits>
-                  <excludes><exclude>com.hamza.banking.BankingApplication</exclude></excludes>
                 </rule>
               </rules>
             </configuration>

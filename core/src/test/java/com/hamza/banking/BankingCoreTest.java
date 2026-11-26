@@ -14,6 +14,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.boot.SpringApplication;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -26,6 +29,13 @@ class BankingCoreTest {
         db.update("delete from fraud_reviews");
         db.update("update fraud_flags set review_status='PENDING'");
         db.update("update bank_cards set status='ACTIVE'");
+    }
+
+    @Test void applicationEntryPointStartsSpringBoot() {
+        try (MockedStatic<SpringApplication> spring = Mockito.mockStatic(SpringApplication.class)) {
+            BankingApplication.main(new String[0]);
+            spring.verify(() -> SpringApplication.run(BankingApplication.class, new String[0]));
+        }
     }
 
     @Test void syntheticAccountReturnsBalance() throws Exception {
