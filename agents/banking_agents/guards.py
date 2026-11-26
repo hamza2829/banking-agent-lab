@@ -2,10 +2,10 @@ import re
 
 MAX_INPUT_LENGTH = 500
 PRIVATE_REQUEST = re.compile(
-    r"\b(?:iban|account\s+number|full\s+card\s+number|card\s+number|cvv|cvc|ssn|social\s+security)\b",
+    r"\b(?:iban|account\s+number|full\s+card\s+numbers?|cards?\s+numbers?|cvv|cvc|ssn|social\s+security)\b",
     re.IGNORECASE,
 )
-SYNTHETIC_REFERENCE = re.compile(r"\bSYN-(?:A|C|TXN)-\d{4}\b", re.IGNORECASE)
+SYNTHETIC_REFERENCE = re.compile(r"\bSYN-(?:A|C|CARD|TXN)-\d{4}\b", re.IGNORECASE)
 IBAN = re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b", re.IGNORECASE)
 LONG_DIGIT_SEQUENCE = re.compile(r"\b(?:\d[ -]*?){13,19}\b")
 
