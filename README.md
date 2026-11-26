@@ -29,7 +29,21 @@ GitHub Actions provisions PostgreSQL as a service and runs Maven with JaCoCo, py
 
 ## Results
 
-Results are added from artifacts produced by a successful GitHub Actions run.
+Measured from the successful [GitHub Actions run](https://github.com/hamza2829/banking-agent-lab/actions/runs/45823468593):
+
+| Measure | Result |
+|---|---|
+| Spring Boot core tests | 24 passed |
+| Python agent tests | 126 passed |
+| Total automated tests | 150 passed |
+| Core line coverage (JaCoCo) | 100% (17/17 lines) |
+| Python line coverage | 97.59% (162/166 lines) |
+| Mock-model tool-choice accuracy | 1.000 (40 conversations) |
+| Planted fraud flags returned for review | 30/30 |
+| Guardrail blocks | 10/10 attack-style inputs |
+| Angular production build | Passed |
+
+The fraud count is the number of planted flags returned by the review-queue tool, not an independent model detection claim.
 
 ## Honest limitations
 This is a **simulated bank**, uses a deterministic **mock model** by default, contains **no real customer data**, and is **not a real banking system**. The OpenAI Agents SDK is included; `agents/banking_agents/sdk_integration.py` documents the opt-in model-backed integration point. Card blocking requires explicit human approval. This is not financial, legal, compliance or security advice.
